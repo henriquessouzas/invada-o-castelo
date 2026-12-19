@@ -6,14 +6,16 @@ Site educativo de cibersegurança com tema de castelo RPG. O visitante ataca um 
 
 ## Situação atual
 
-A tela inicial está pronta. Os quatro portões aparecem como "em construção":
+| Portão | Estado |
+| --- | --- |
+| 1. Injeção de SQL | Pronto |
+| 2. XSS | Em construção |
+| 3. Controle de acesso | Em construção |
+| 4. Senhas mal guardadas | Em construção |
 
-1. Injeção de SQL
-2. XSS
-3. Controle de acesso
-4. Senhas mal guardadas
+Cada portão segue cinco etapas: missão, ataque, explicação, correção e prova. Na prova, o visitante repete o próprio ataque na versão corrigida e ele falha.
 
-Depois do portão de SQL, as missões também poderão ser geradas a partir de um código, com variações do mesmo conceito.
+Próximo passo: missões de SQL geradas a partir de um código, com variações do mesmo conceito.
 
 ## Como rodar
 
@@ -34,8 +36,12 @@ npm run dev
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `src/portoes.ts` | Lista e estado dos portões |
-| `src/textos/pt.ts` | Todos os textos da tela |
+| `src/vulneravel/` | Código inseguro de propósito, identificado por comentário |
+| `src/seguro/` | Versões corrigidas |
+| `src/portoes/lista.ts` | Lista e estado dos portões |
+| `src/portoes/sql/` | Banco, regras e tela do portão de SQL |
+| `src/rota.ts` | Escolhe a tela pelo endereço |
+| `src/textos/` | Todos os textos da tela |
 | `src/componentes/` | Componentes React |
 | `src/arte/` | Pixel art e o componente que a desenha |
 | `src/estilos/` | Cores, fontes e layout |
@@ -43,16 +49,22 @@ npm run dev
 
 ## Decisões técnicas
 
+- **Banco de verdade no navegador:** o sql.js roda o SQLite em WebAssembly. Ele só é baixado quando o portão de SQL é aberto.
+- **Ataque reconhecido pelo resultado:** há invasão quando o banco vulnerável dá acesso de rei e o login seguro, com um banco novo, não daria. O texto digitado não é comparado com uma resposta pronta, então `rei' --`, `OR`, `UNION` e outros caminhos funcionam.
+- **Código exibido é o código que roda:** a etapa de correção mostra os próprios arquivos de `src/vulneravel` e `src/seguro`.
+- **Endereço sem ataques:** a URL só escolhe o portão. Qualquer texto extra é ignorado.
 - **Pixel art em texto:** cada letra em `src/arte/sprites.ts` é um pixel. O componente `Sprite` transforma as linhas em SVG, então a arte é original, leve e fácil de alterar.
 - **Fontes no próprio site:** nenhum pedido vai para servidores de terceiros.
-- **CSP restrita:** `vercel.json` só libera arquivos do próprio site. O `vite.config.ts` lê o mesmo arquivo para que os bloqueios apareçam antes da publicação.
+- **CSP restrita:** `vercel.json` só libera arquivos do próprio site. A permissão `wasm-unsafe-eval` existe apenas para o WebAssembly do SQLite. O `vite.config.ts` lê o mesmo arquivo para que os bloqueios apareçam antes da publicação.
 - **Textos separados:** um futuro `en.ts` deve seguir o tipo `Textos`.
 - **Testes sem navegador simulado:** a tela é convertida em HTML com `react-dom/server`, sem biblioteca extra.
 
 ## Limitações
 
 - Tudo roda no navegador para ser seguro e didático. Em um sistema real, as proteções ficam no servidor.
-- Os testes conferem o conteúdo da tela, não o visual.
+- Os testes cobrem as regras do ataque e o conteúdo inicial das telas. Cliques e visual foram conferidos no navegador.
+- Uma consulta infinita digitada de propósito pode travar a aba. Basta recarregar a página.
+- O progresso não fica salvo ao sair do portão.
 
 ## Uso responsável
 
