@@ -1,0 +1,234 @@
+/* Céu: título ao lado do castelo, que se apoia na muralha. */
+.ceu {
+  background: linear-gradient(var(--ceu-alto), oklch(29% 0.07 295));
+}
+
+.ceu-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: end;
+}
+
+.abertura {
+  align-self: center;
+  padding-block: 3.5rem;
+}
+
+.abertura h1 {
+  color: var(--ouro);
+  font-size: clamp(1.625rem, 4vw, 2.75rem);
+  text-shadow: 4px 4px 0 var(--contorno);
+}
+
+.abertura p {
+  max-width: 34rem;
+  margin-block: 1.25rem 1.75rem;
+  font-size: 1.25rem;
+}
+
+.castelo {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.castelo-contorno { fill: var(--contorno); }
+.castelo-pedra { fill: oklch(31% 0.05 295); }
+.castelo-luz { fill: oklch(41% 0.06 295); }
+.castelo-janela { fill: var(--ouro); }
+.castelo-lua { fill: var(--pergaminho); }
+.castelo-estrela { fill: var(--texto-suave); }
+.castelo-mastro { fill: var(--madeira); }
+.castelo-bandeira { fill: var(--brasa); }
+
+/* Muralha: os portões ficam embutidos nos tijolos. */
+.muralha {
+  position: relative;
+  padding-block: 2.5rem 3.5rem;
+  border-bottom: 8px solid var(--contorno);
+  background: url('/arte/tijolos.svg');
+}
+
+.muralha::before {
+  position: absolute;
+  inset: -32px 0 auto;
+  height: 32px;
+  background: url('/arte/ameias.svg') repeat-x;
+  content: '';
+}
+
+.muralha h2 {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--contorno);
+  background: var(--placa);
+  text-align: center;
+}
+
+.portoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.portao {
+  display: flex;
+  flex-direction: column;
+}
+
+.portao[data-portao='sql'] { --cor: var(--mana); }
+.portao[data-portao='xss'] { --cor: var(--brasa); }
+.portao[data-portao='acesso'] { --cor: var(--floresta); }
+.portao[data-portao='senhas'] { --cor: var(--realeza); }
+
+.portao-arte {
+  display: grid;
+  grid-template-columns: 48px 1fr 32px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.portao-arco {
+  width: 100%;
+}
+
+.estandarte {
+  align-self: start;
+  margin-top: 1rem;
+  padding: 8px 6px 18px;
+  border-top: 4px solid var(--ouro);
+  background: var(--cor);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
+}
+
+.chama {
+  animation: tremular 0.9s steps(1) infinite;
+}
+
+/* A chama é só espelhada, como uma animação de dois quadros. */
+@keyframes tremular {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+.placa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 2px solid var(--contorno);
+  background: var(--placa);
+  box-shadow: 4px 4px 0 var(--contorno);
+}
+
+.placa h3 {
+  margin-block: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.portao-numero {
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+.portao-estado {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  color: var(--ouro);
+  font-weight: 600;
+}
+
+.patio {
+  padding-top: 4rem;
+}
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  counter-reset: etapa;
+  list-style: none;
+}
+
+.etapas li {
+  padding-top: 1rem;
+  border-top: 4px solid var(--ouro);
+  counter-increment: etapa;
+}
+
+.etapas h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.etapas h3::before {
+  color: var(--ouro);
+  content: counter(etapa) '. ';
+}
+
+.avisos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.avisos dt {
+  color: var(--ouro);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rodape {
+  margin-top: 4rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 2px solid var(--placa);
+  color: var(--texto-suave);
+}
+
+@media (max-width: 64rem) {
+  .portoes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portao-arte {
+    grid-template-columns: 48px minmax(0, 14rem) 32px;
+    justify-content: center;
+  }
+
+  .etapas {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .ceu-conteudo,
+  .portoes,
+  .etapas,
+  .avisos {
+    grid-template-columns: 1fr;
+  }
+
+  .ceu-conteudo {
+    gap: 0;
+  }
+
+  .abertura {
+    padding-block: 2.5rem 0;
+  }
+
+  .portao-arte {
+    grid-template-columns: 48px 9rem 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chama {
+    animation: none;
+  }
+}

@@ -1,0 +1,129 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/fontes/press-start-2p.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fontes/source-sans-3.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* Cores do tema escuro do portfólio. */
+:root {
+  color-scheme: dark;
+  --fundo: oklch(20% 0.03 290);
+  --ceu-alto: oklch(15% 0.03 290);
+  --placa: oklch(26% 0.04 295);
+  --texto: oklch(93% 0.03 88);
+  --texto-suave: oklch(78% 0.04 290);
+  --contorno: oklch(10% 0.02 290);
+  --ouro: oklch(78% 0.14 82);
+  --sobre-ouro: oklch(20% 0.047 303);
+  --mana: oklch(70% 0.14 255);
+  --brasa: oklch(68% 0.16 35);
+  --floresta: oklch(72% 0.13 155);
+  --realeza: oklch(65% 0.16 305);
+
+  /* Cores usadas só na pixel art. */
+  --fogo: oklch(66% 0.18 45);
+  --pergaminho: oklch(93% 0.04 88);
+  --madeira: oklch(50% 0.08 55);
+  --madeira-escura: oklch(36% 0.06 50);
+  --pedra-clara: oklch(62% 0.04 290);
+  --pedra: oklch(49% 0.04 290);
+  --vao: oklch(14% 0.02 290);
+  --ferro: oklch(42% 0.03 270);
+
+  --fonte-pixel: 'Press Start 2P', monospace;
+  --fonte-texto: 'Source Sans 3', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1.125rem/1.55 var(--fonte-texto);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1rem, 2.4vw, 1.375rem);
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ouro);
+  outline-offset: 4px;
+}
+
+.largura {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.pular {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--ouro);
+  color: var(--sobre-ouro);
+  font-weight: 700;
+}
+
+.pular:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.625rem 1.125rem;
+  border: 2px solid var(--contorno);
+  background: var(--ouro);
+  box-shadow: 4px 4px 0 var(--contorno);
+  color: var(--sobre-ouro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background: var(--pergaminho);
+}
+
+.botao:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
