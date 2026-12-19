@@ -1,5 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { Castelo } from '../arte/Castelo';
-import { portoes } from '../portoes';
+import { portoes } from '../portoes/lista';
 import { pt } from '../textos/pt';
 import { CartaoPortao } from './CartaoPortao';
 
@@ -7,6 +8,13 @@ const PORTFOLIO = 'https://henriquesouza.vercel.app/#laboratorio';
 
 export function Inicio() {
   const textos = pt;
+  const muralha = useRef<HTMLElement>(null);
+
+  // Quem volta de um portão continua a partir da muralha, não do topo da página.
+  useEffect(() => {
+    if (window.location.hash === '#portoes') muralha.current?.focus();
+  }, []);
+
   return (
     <>
       <a className="pular" href="#portoes">
@@ -27,7 +35,7 @@ export function Inicio() {
       </header>
 
       <main>
-        <section className="muralha" id="portoes" tabIndex={-1} aria-labelledby="titulo-portoes">
+        <section ref={muralha} className="muralha" id="portoes" tabIndex={-1} aria-labelledby="titulo-portoes">
           <div className="largura">
             <h2 id="titulo-portoes">{textos.tituloPortoes}</h2>
             <ul className="portoes">

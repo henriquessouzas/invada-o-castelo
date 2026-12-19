@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { Inicio } from '../src/componentes/Inicio';
-import { portoes } from '../src/portoes';
+import { PortaoSql } from '../src/portoes/sql/PortaoSql';
+import { lerRota } from '../src/rota';
+import { portoes } from '../src/portoes/lista';
 import { pt } from '../src/textos/pt';
 
 const html = renderToStaticMarkup(<Inicio />);
@@ -12,8 +14,23 @@ test('mostra os quatro portões na ordem planejada', () => {
   for (const { id } of portoes) expect(html).toContain(pt.portoes[id].titulo);
 });
 
-test('todos os portões aparecem como em construção', () => {
-  expect(html.split(pt.emConstrucao)).toHaveLength(portoes.length + 1);
+test('só o portão aberto tem link, e os outros aparecem como em construção', () => {
+  expect([...html.matchAll(/href="(#\/portao\/\w+)"/g)].map((achado) => achado[1])).toEqual([
+    '#/portao/sql',
+  ]);
+  expect(html.split(pt.emConstrucao)).toHaveLength(3 + 1);
+});
+
+test('o endereço só escolhe o portão e ignora qualquer outro texto', () => {
+  expect(lerRota('#/portao/sql')).toBe('sql');
+  expect(lerRota('#/portao/xss')).toBeNull();
+  expect(lerRota("#/portao/sql?usuario=rei' --")).toBeNull();
+});
+
+test('a tela do portão de SQL começa sem mostrar a explicação', () => {
+  const portao = renderToStaticMarkup(<PortaoSql />);
+  expect(portao).toContain(pt.portoes.sql.missao);
+  expect(portao).not.toContain(pt.portaoSql.explicacao.titulo);
 });
 
 test('mostra os avisos de uso autorizado e de dados no navegador', () => {

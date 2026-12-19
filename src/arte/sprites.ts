@@ -13,6 +13,7 @@ export const paleta: Record<string, string> = {
   p: 'var(--pedra)',
   e: 'var(--vao)',
   G: 'var(--ferro)',
+  c: 'var(--clarao)',
 };
 
 /** Completa um desenho simétrico a partir da metade esquerda. */
@@ -21,21 +22,27 @@ const espelhar = (metade: string[]) =>
 
 const grade = ['kPPpkeeGeeeG', 'kPppkeeGeeeG', 'kPppkeeGeeeG', 'kkkkkGGGGGGG'];
 
+const portao = espelhar([
+  '......kkkkkk',
+  '....kkPPpPPp',
+  '...kPPpPPpPP',
+  '..kPPpkkkkkk',
+  '.kPPpkkeeeee',
+  '.kPpkeeGeeeG',
+  ...grade,
+  ...grade,
+  ...grade,
+  ...grade,
+  'kPPpkeeGeeeG',
+  'kkkkkkkkkkkk',
+]);
+
+/** Mesmo portão com a grade erguida: abaixo da linha 6, o vão vira luz. */
+const portaoAberto = portao.map((linha, y) => (y < 6 ? linha : linha.replace(/[eG]/g, 'c')));
+
 export const sprites = {
-  portao: espelhar([
-    '......kkkkkk',
-    '....kkPPpPPp',
-    '...kPPpPPpPP',
-    '..kPPpkkkkkk',
-    '.kPPpkkeeeee',
-    '.kPpkeeGeeeG',
-    ...grade,
-    ...grade,
-    ...grade,
-    ...grade,
-    'kPPpkeeGeeeG',
-    'kkkkkkkkkkkk',
-  ]),
+  portao,
+  portaoAberto,
   chama: [
     '...y....',
     '..yyo...',

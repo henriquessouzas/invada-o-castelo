@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Inicio } from './componentes/Inicio';
+import { App } from './App';
 import './estilos/base.css';
 import './estilos/inicio.css';
+import './estilos/portao.css';
 
 createRoot(document.getElementById('raiz')!).render(
   <StrictMode>
-    <Inicio />
+    <App />
   </StrictMode>,
 );

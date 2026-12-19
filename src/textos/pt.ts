@@ -1,4 +1,5 @@
-import type { IdPortao } from '../portoes';
+import type { IdPortao } from '../portoes/lista';
+import { portaoSql } from './pt-portao-sql';
 
 type TextoPortao = { titulo: string; missao: string };
 
@@ -30,7 +31,10 @@ export const pt = {
   tituloPortoes: 'Os quatro portões',
   numeroPortao: (numero: number) => `Portão ${numero}`,
   emConstrucao: 'Em construção',
+  atacar: 'Atacar',
+  voltarAosPortoes: 'Voltar aos portões',
   portoes,
+  portaoSql,
   tituloEtapas: 'O que acontece em cada portão',
   etapas: [
     { nome: 'Missão', descricao: 'Você recebe um objetivo.' },

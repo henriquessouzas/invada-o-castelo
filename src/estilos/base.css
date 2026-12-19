@@ -36,9 +36,11 @@
   --pedra: oklch(49% 0.04 290);
   --vao: oklch(14% 0.02 290);
   --ferro: oklch(42% 0.03 270);
+  --clarao: oklch(58% 0.12 70);
 
   --fonte-pixel: 'Press Start 2P', monospace;
   --fonte-texto: 'Source Sans 3', system-ui, sans-serif;
+  --fonte-codigo: ui-monospace, Consolas, Menlo, monospace;
 }
 
 *,
@@ -88,6 +90,11 @@ svg {
   outline-offset: 4px;
 }
 
+/* Títulos que recebem foco só pelo código não são controles, então dispensam a borda. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 .largura {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;
@@ -108,6 +115,11 @@ svg {
   transform: translateY(-200%);
 }
 
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
 .botao {
   display: inline-block;
   padding: 0.625rem 1.125rem;
@@ -126,4 +138,13 @@ svg {
 .botao:active {
   transform: translate(4px, 4px);
   box-shadow: none;
+}
+
+.botao-discreto {
+  background: var(--placa);
+  color: var(--texto);
+}
+
+.botao-discreto:hover {
+  background: oklch(34% 0.05 295);
 }
