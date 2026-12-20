@@ -24,7 +24,7 @@ const portoes: Record<IdPortao, TextoPortao> = {
 
 export const pt = {
   pularParaPortoes: 'Pular para os portões',
-  voltarAoPortfolio: 'Voltar ao portfólio',
+  comecar: 'Começar pelo portão 1',
   titulo: 'Invada o Castelo',
   apresentacao:
     'Este castelo foi construído com falhas de propósito. Ataque cada portão, entenda por que funcionou e veja o mesmo ataque falhar depois da correção.',

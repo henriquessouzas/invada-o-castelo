@@ -17,7 +17,9 @@ test('mostra os quatro portões na ordem planejada', () => {
 test('só o portão aberto tem link, e os outros aparecem como em construção', () => {
   expect([...html.matchAll(/href="(#\/portao\/\w+)"/g)].map((achado) => achado[1])).toEqual([
     '#/portao/sql',
+    '#/portao/sql',
   ]);
+  expect(html).not.toContain('vercel.app');
   expect(html.split(pt.emConstrucao)).toHaveLength(3 + 1);
 });
 

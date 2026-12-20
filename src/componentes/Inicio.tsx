@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Castelo } from '../arte/Castelo';
 import { portoes } from '../portoes/lista';
+import { enderecoDoPortao } from '../rota';
 import { pt } from '../textos/pt';
 import { CartaoPortao } from './CartaoPortao';
-
-const PORTFOLIO = 'https://henriquesouza.vercel.app/#laboratorio';
 
 export function Inicio() {
   const textos = pt;
@@ -26,8 +25,8 @@ export function Inicio() {
           <div className="abertura">
             <h1>{textos.titulo}</h1>
             <p>{textos.apresentacao}</p>
-            <a className="botao" href={PORTFOLIO}>
-              {textos.voltarAoPortfolio}
+            <a className="botao" href={enderecoDoPortao('sql')}>
+              {textos.comecar}
             </a>
           </div>
           <Castelo />

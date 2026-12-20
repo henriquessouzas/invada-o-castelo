@@ -11,7 +11,7 @@
   font-display: swap;
 }
 
-/* Cores do tema escuro do portfólio. */
+/* Paleta: roxo bem escuro, dourado nos destaques e cores de cada portão. */
 :root {
   color-scheme: dark;
   --fundo: oklch(20% 0.03 290);
