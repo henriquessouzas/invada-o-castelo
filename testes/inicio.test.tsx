@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { Inicio } from '../src/componentes/Inicio';
+import { PaginaMissoes } from '../src/portoes/sql/missoes/PaginaMissoes';
 import { PortaoSql } from '../src/portoes/sql/PortaoSql';
 import { lerRota } from '../src/rota';
 import { portoes } from '../src/portoes/lista';
@@ -25,8 +26,17 @@ test('só o portão aberto tem link, e os outros aparecem como em construção',
 
 test('o endereço só escolhe o portão e ignora qualquer outro texto', () => {
   expect(lerRota('#/portao/sql')).toBe('sql');
+  expect(lerRota('#/portao/sql/missoes')).toBe('missoes-sql');
   expect(lerRota('#/portao/xss')).toBeNull();
+  expect(lerRota('#/portao/sql/missoes?codigo=ABC123')).toBeNull();
+  expect(lerRota('#__proto__')).toBeNull();
   expect(lerRota("#/portao/sql?usuario=rei' --")).toBeNull();
+});
+
+test('a tela de missões abre sem mostrar a explicação', () => {
+  const pagina = renderToStaticMarkup(<PaginaMissoes />);
+  expect(pagina).toContain(pt.missoes.titulo);
+  expect(pagina).not.toContain(pt.portaoSql.explicacao.titulo);
 });
 
 test('a tela do portão de SQL começa sem mostrar a explicação', () => {

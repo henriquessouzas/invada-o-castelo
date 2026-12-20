@@ -4,7 +4,8 @@ import { Dicas } from '../../componentes/Dicas';
 import { pt } from '../../textos/pt';
 import { criarBanco } from './banco';
 import { ConsultaMontada } from './ConsultaMontada';
-import { FormularioLogin, type Credenciais } from './FormularioLogin';
+import { Formulario } from '../../componentes/Formulario';
+import { CAMPOS_DE_LOGIN, type Credenciais } from './credenciais';
 import { MensagemResultado } from './MensagemResultado';
 import { tentarVulneravel, type Resultado } from './tentativa';
 
@@ -42,7 +43,8 @@ export function AtaqueSql({ sql, aoInvadir, aoVerExplicacao }: Props) {
   return (
     <>
       <div className="duas-colunas">
-        <FormularioLogin
+        <Formulario
+          campos={CAMPOS_DE_LOGIN}
           valores={valores}
           aoMudar={setValores}
           aoEnviar={atacar}
@@ -51,7 +53,7 @@ export function AtaqueSql({ sql, aoInvadir, aoVerExplicacao }: Props) {
           <button type="button" className="botao botao-discreto" onClick={restaurar}>
             {textos.ataque.restaurar}
           </button>
-        </FormularioLogin>
+        </Formulario>
         <div>
           <h3>{textos.ataque.consulta}</h3>
           <ConsultaMontada {...valores} />

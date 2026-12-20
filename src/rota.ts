@@ -1,15 +1,18 @@
 import { useSyncExternalStore } from 'react';
-import { portoes, type IdPortao } from './portoes/lista';
+import type { IdPortao } from './portoes/lista';
+
+export type Rota = 'sql' | 'missoes-sql';
 
 export const enderecoDoPortao = (id: IdPortao) => `#/portao/${id}`;
+export const ENDERECO_DAS_MISSOES = '#/portao/sql/missoes';
 
-/** O endereço só serve para escolher um portão aberto. Nenhum ataque é lido dele. */
-export function lerRota(hash: string): IdPortao | null {
-  const portao = portoes.find(
-    ({ id, estado }) => estado === 'aberto' && hash === enderecoDoPortao(id),
-  );
-  return portao?.id ?? null;
-}
+const ROTAS: Record<string, Rota> = {
+  [enderecoDoPortao('sql')]: 'sql',
+  [ENDERECO_DAS_MISSOES]: 'missoes-sql',
+};
+
+/** O endereço só escolhe a tela. Nenhum ataque nem código de missão é lido dele. */
+export const lerRota = (hash: string): Rota | null => (Object.hasOwn(ROTAS, hash) ? ROTAS[hash]! : null);
 
 function observar(avisar: () => void) {
   window.addEventListener('hashchange', avisar);

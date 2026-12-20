@@ -1,5 +1,5 @@
 import { montarConsulta } from '../../vulneravel/login-sql';
-import type { Credenciais } from './FormularioLogin';
+import type { Credenciais } from './credenciais';
 
 // Monta a consulta com um marcador no lugar dos valores para descobrir as partes fixas.
 // Assim, a tela sempre acompanha a função vulnerável de verdade.

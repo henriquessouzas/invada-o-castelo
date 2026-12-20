@@ -1,20 +1,26 @@
 import { useId, type ReactNode } from 'react';
-import { pt } from '../../textos/pt';
-import { desfazerPontuacaoInteligente } from './tentativa';
+import { desfazerPontuacaoInteligente } from '../portoes/sql/tentativa';
 
-export type Credenciais = { usuario: string; senha: string };
+export type Campo = { id: string; rotulo: string };
 
-type Props = {
-  valores: Credenciais;
-  aoMudar: (valores: Credenciais) => void;
+type Props<T extends Record<string, string>> = {
+  campos: Campo[];
+  valores: T;
+  aoMudar: (valores: T) => void;
   aoEnviar: () => void;
   textoBotao: string;
   children?: ReactNode;
 };
 
-const CAMPOS = ['usuario', 'senha'] as const;
-
-export function FormularioLogin({ valores, aoMudar, aoEnviar, textoBotao, children }: Props) {
+/** Formulário dos ataques. Os campos são texto simples, sem correção automática. */
+export function Formulario<T extends Record<string, string>>({
+  campos,
+  valores,
+  aoMudar,
+  aoEnviar,
+  textoBotao,
+  children,
+}: Props<T>) {
   const id = useId();
   return (
     <form
@@ -24,16 +30,16 @@ export function FormularioLogin({ valores, aoMudar, aoEnviar, textoBotao, childr
         aoEnviar();
       }}
     >
-      {CAMPOS.map((campo) => (
-        <div key={campo} className="campo">
-          <label htmlFor={`${id}-${campo}`}>{pt.portaoSql.login[campo]}</label>
-          {/* A senha fica visível porque ela também aparece na consulta ao lado. */}
+      {campos.map((campo) => (
+        <div key={campo.id} className="campo">
+          <label htmlFor={`${id}-${campo.id}`}>{campo.rotulo}</label>
+          {/* Até a senha fica visível, porque ela também aparece na consulta ao lado. */}
           <input
-            id={`${id}-${campo}`}
+            id={`${id}-${campo.id}`}
             type="text"
-            value={valores[campo]}
+            value={valores[campo.id] ?? ''}
             onChange={(evento) =>
-              aoMudar({ ...valores, [campo]: desfazerPontuacaoInteligente(evento.target.value) })
+              aoMudar({ ...valores, [campo.id]: desfazerPontuacaoInteligente(evento.target.value) })
             }
             autoComplete="off"
             autoCapitalize="none"

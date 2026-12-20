@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { SqlJsStatic } from 'sql.js';
 import { CONSULTA_SEGURA } from '../../seguro/login-sql';
+import { ENDERECO_DAS_MISSOES } from '../../rota';
 import { pt } from '../../textos/pt';
-import { FormularioLogin, type Credenciais } from './FormularioLogin';
+import { Formulario } from '../../componentes/Formulario';
+import { CAMPOS_DE_LOGIN, type Credenciais } from './credenciais';
 import { MensagemResultado } from './MensagemResultado';
 import { tentarSeguro, type Resultado } from './tentativa';
 
@@ -24,7 +26,8 @@ export function ProvaSql({ sql, ataque }: Props) {
   return (
     <>
       <div className="duas-colunas">
-        <FormularioLogin
+        <Formulario
+          campos={CAMPOS_DE_LOGIN}
           valores={valores}
           aoMudar={setValores}
           aoEnviar={repetir}
@@ -48,6 +51,11 @@ export function ProvaSql({ sql, ataque }: Props) {
         {resultado && <MensagemResultado resultado={resultado} />}
         {concluido && <p className="vitoria">{textos.concluido}</p>}
       </div>
+      {concluido && (
+        <a className="botao" href={ENDERECO_DAS_MISSOES}>
+          {pt.missoes.treinar}
+        </a>
+      )}
     </>
   );
 }

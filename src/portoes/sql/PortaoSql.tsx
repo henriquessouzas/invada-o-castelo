@@ -9,7 +9,7 @@ import { AtaqueSql } from './AtaqueSql';
 import { CONTA_DO_VISITANTE } from './banco';
 import { carregarSql } from './carregarSql';
 import { ConsultaMontada } from './ConsultaMontada';
-import type { Credenciais } from './FormularioLogin';
+import type { Credenciais } from './credenciais';
 import { ProvaSql } from './ProvaSql';
 
 export function PortaoSql() {
