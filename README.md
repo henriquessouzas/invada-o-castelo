@@ -15,7 +15,18 @@ Site educativo de cibersegurança com tema de castelo RPG. O visitante ataca um 
 
 Cada portão segue cinco etapas: missão, ataque, explicação, correção e prova. Na prova, o visitante repete o próprio ataque na versão corrigida e ele falha.
 
-Próximo passo: missões de SQL geradas a partir de um código, com variações do mesmo conceito.
+### Missões geradas
+
+Depois do portão de SQL, o visitante pode treinar com missões sorteadas. Cada missão vem de um código de 6 caracteres, e o mesmo código sempre gera a mesma missão.
+
+| Molde | O que ensina |
+| --- | --- |
+| Login com aspas | Fechar o texto e comentar o resto com `--` |
+| Login com parênteses | Fechar também os parênteses |
+| Campo numérico | Injetar sem aspas e desligar uma condição |
+| Busca com UNION | Ler outra tabela pela busca |
+
+Tabelas, colunas, pessoas, senhas e alvos mudam a cada código.
 
 ## Como rodar
 
@@ -40,6 +51,8 @@ npm run dev
 | `src/seguro/` | Versões corrigidas |
 | `src/portoes/lista.ts` | Lista e estado dos portões |
 | `src/portoes/sql/` | Banco, regras e tela do portão de SQL |
+| `src/gerador/` | Sorteio com semente, códigos e moldes das missões |
+| `src/portoes/sql/missoes/` | Banco e tela das missões geradas |
 | `src/rota.ts` | Escolhe a tela pelo endereço |
 | `src/textos/` | Todos os textos da tela |
 | `src/componentes/` | Componentes React |
@@ -52,7 +65,10 @@ npm run dev
 - **Banco de verdade no navegador:** o sql.js roda o SQLite em WebAssembly. Ele só é baixado quando o portão de SQL é aberto.
 - **Ataque reconhecido pelo resultado:** há invasão quando o banco vulnerável dá acesso de rei e o login seguro, com um banco novo, não daria. O texto digitado não é comparado com uma resposta pronta, então `rei' --`, `OR`, `UNION` e outros caminhos funcionam.
 - **Código exibido é o código que roda:** a etapa de correção mostra os próprios arquivos de `src/vulneravel` e `src/seguro`.
-- **Endereço sem ataques:** a URL só escolhe o portão. Qualquer texto extra é ignorado.
+- **Missões com semente:** o algoritmo mulberry32 transforma o código em uma sequência fixa de sorteios. O molde depende do código, e o resto vem da sequência. O alfabeto do código não tem I, L, O e U, para não confundir com números.
+- **Uma consulta, duas versões:** cada missão guarda um modelo com `{campo}`. A versão vulnerável troca o campo pelo texto digitado; a segura troca por `?` e envia o texto pelo `bind`.
+- **Toda missão tem solução:** os testes geram 150 missões de cada molde e conferem, em todas, o uso normal nas duas versões e um ataque que funciona só na vulnerável.
+- **Endereço sem ataques:** a URL só escolhe a tela. Códigos de missão e ataques nunca são lidos dela.
 - **Pixel art em texto:** cada letra em `src/arte/sprites.ts` é um pixel. O componente `Sprite` transforma as linhas em SVG, então a arte é original, leve e fácil de alterar.
 - **Fontes no próprio site:** nenhum pedido vai para servidores de terceiros.
 - **CSP restrita:** `vercel.json` só libera arquivos do próprio site. A permissão `wasm-unsafe-eval` existe apenas para o WebAssembly do SQLite. O `vite.config.ts` lê o mesmo arquivo para que os bloqueios apareçam antes da publicação.
