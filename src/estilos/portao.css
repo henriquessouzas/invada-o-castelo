@@ -272,3 +272,16 @@ li code {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mural do portão de XSS, que roda num iframe isolado */
+.mural {
+  display: block;
+  /* A altura que o mural avisa é a do conteúdo, então a borda fica por fora dela. */
+  box-sizing: content-box;
+  width: calc(100% - 8px);
+  height: 10rem;
+  margin-top: 1.5rem;
+  border: 4px solid var(--contorno);
+  background: var(--madeira-escura);
+  box-shadow: 6px 6px 0 var(--contorno);
+}

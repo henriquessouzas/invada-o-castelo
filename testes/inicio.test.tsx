@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { Inicio } from '../src/componentes/Inicio';
 import { PaginaMissoes } from '../src/portoes/sql/missoes/PaginaMissoes';
 import { PortaoSql } from '../src/portoes/sql/PortaoSql';
+import { PortaoXss } from '../src/portoes/xss/PortaoXss';
 import { lerRota } from '../src/rota';
 import { portoes } from '../src/portoes/lista';
 import { pt } from '../src/textos/pt';
@@ -15,19 +16,21 @@ test('mostra os quatro portões na ordem planejada', () => {
   for (const { id } of portoes) expect(html).toContain(pt.portoes[id].titulo);
 });
 
-test('só o portão aberto tem link, e os outros aparecem como em construção', () => {
+test('só os portões abertos têm link, e os outros aparecem como em construção', () => {
   expect([...html.matchAll(/href="(#\/portao\/\w+)"/g)].map((achado) => achado[1])).toEqual([
     '#/portao/sql',
     '#/portao/sql',
+    '#/portao/xss',
   ]);
   expect(html).not.toContain('vercel.app');
-  expect(html.split(pt.emConstrucao)).toHaveLength(3 + 1);
+  expect(html.split(pt.emConstrucao)).toHaveLength(2 + 1);
 });
 
 test('o endereço só escolhe o portão e ignora qualquer outro texto', () => {
   expect(lerRota('#/portao/sql')).toBe('sql');
   expect(lerRota('#/portao/sql/missoes')).toBe('missoes-sql');
-  expect(lerRota('#/portao/xss')).toBeNull();
+  expect(lerRota('#/portao/xss')).toBe('xss');
+  expect(lerRota('#/portao/acesso')).toBeNull();
   expect(lerRota('#/portao/sql/missoes?codigo=ABC123')).toBeNull();
   expect(lerRota('#__proto__')).toBeNull();
   expect(lerRota("#/portao/sql?usuario=rei' --")).toBeNull();
@@ -43,6 +46,12 @@ test('a tela do portão de SQL começa sem mostrar a explicação', () => {
   const portao = renderToStaticMarkup(<PortaoSql />);
   expect(portao).toContain(pt.portoes.sql.missao);
   expect(portao).not.toContain(pt.portaoSql.explicacao.titulo);
+});
+
+test('a tela do portão de XSS começa sem mostrar a explicação', () => {
+  const portao = renderToStaticMarkup(<PortaoXss />);
+  expect(portao).toContain(pt.portoes.xss.missao);
+  expect(portao).not.toContain(pt.portaoXss.explicacao.titulo);
 });
 
 test('mostra os avisos de uso autorizado e de dados no navegador', () => {

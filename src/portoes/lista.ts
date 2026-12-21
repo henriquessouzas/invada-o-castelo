@@ -2,7 +2,7 @@
 // Os textos de cada um ficam em src/textos, usando o mesmo `id`.
 export const portoes = [
   { id: 'sql', emblema: 'livro', estado: 'aberto' },
-  { id: 'xss', emblema: 'recado', estado: 'em-construcao' },
+  { id: 'xss', emblema: 'recado', estado: 'aberto' },
   { id: 'acesso', emblema: 'bau', estado: 'em-construcao' },
   { id: 'senhas', emblema: 'chave', estado: 'em-construcao' },
 ] as const;

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { IdPortao } from './portoes/lista';
 
-export type Rota = 'sql' | 'missoes-sql';
+export type Rota = 'sql' | 'missoes-sql' | 'xss';
 
 export const enderecoDoPortao = (id: IdPortao) => `#/portao/${id}`;
 export const ENDERECO_DAS_MISSOES = '#/portao/sql/missoes';
@@ -9,6 +9,7 @@ export const ENDERECO_DAS_MISSOES = '#/portao/sql/missoes';
 const ROTAS: Record<string, Rota> = {
   [enderecoDoPortao('sql')]: 'sql',
   [ENDERECO_DAS_MISSOES]: 'missoes-sql',
+  [enderecoDoPortao('xss')]: 'xss',
 };
 
 /** O endereço só escolhe a tela. Nenhum ataque nem código de missão é lido dele. */
