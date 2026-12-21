@@ -9,7 +9,7 @@ Site educativo de cibersegurança com tema de castelo RPG. O visitante ataca um 
 | Portão | Estado |
 | --- | --- |
 | 1. Injeção de SQL | Pronto |
-| 2. XSS | Em construção |
+| 2. XSS | Pronto |
 | 3. Controle de acesso | Em construção |
 | 4. Senhas mal guardadas | Em construção |
 
@@ -53,6 +53,7 @@ npm run dev
 | `src/portoes/sql/` | Banco, regras e tela do portão de SQL |
 | `src/gerador/` | Sorteio com semente, códigos e moldes das missões |
 | `src/portoes/sql/missoes/` | Banco e tela das missões geradas |
+| `src/portoes/xss/` | Mural isolado, conversa com o iframe e tela do portão de XSS |
 | `src/rota.ts` | Escolhe a tela pelo endereço |
 | `src/textos/` | Todos os textos da tela |
 | `src/componentes/` | Componentes React |
@@ -69,17 +70,22 @@ npm run dev
 - **Uma consulta, duas versões:** cada missão guarda um modelo com `{campo}`. A versão vulnerável troca o campo pelo texto digitado; a segura troca por `?` e envia o texto pelo `bind`.
 - **Toda missão tem solução:** os testes geram 150 missões de cada molde e conferem, em todas, o uso normal nas duas versões e um ataque que funciona só na vulnerável.
 - **Endereço sem ataques:** a URL só escolhe a tela. Códigos de missão e ataques nunca são lidos dela.
+- **Mural isolado:** no portão de XSS, o mural roda num iframe com `sandbox="allow-scripts"` e sem `allow-same-origin`. Um script ali dentro não lê nada do site, não usa a rede e só fala com a página por `postMessage`. A página confere `event.source` antes de aceitar uma mensagem, porque todo iframe sem origem própria aparece como `"null"`.
+- **XSS reconhecido pela execução:** o mural troca o `alert` por um aviso para a página. Só código que realmente rodou consegue chamá-lo, então `onerror`, `ontoggle` e outros caminhos funcionam.
+- **Páginas do mural geradas no build:** um plugin em `vite.config.ts` junta `src/portoes/xss/mural.html` com uma versão de `mural.js` e gera `/mural/vulneravel.html` e `/mural/seguro.html`. O script fica dentro da página porque um iframe sem origem própria não consegue baixar módulos do site.
 - **Pixel art em texto:** cada letra em `src/arte/sprites.ts` é um pixel. O componente `Sprite` transforma as linhas em SVG, então a arte é original, leve e fácil de alterar.
 - **Fontes no próprio site:** nenhum pedido vai para servidores de terceiros.
-- **CSP restrita:** `vercel.json` só libera arquivos do próprio site. A permissão `wasm-unsafe-eval` existe apenas para o WebAssembly do SQLite. O `vite.config.ts` lê o mesmo arquivo para que os bloqueios apareçam antes da publicação.
+- **CSP restrita:** `vercel.json` só libera arquivos do próprio site. A permissão `wasm-unsafe-eval` existe apenas para o WebAssembly do SQLite, e `frame-src 'self'` impede o mural de navegar para fora do site. As páginas do mural têm uma CSP própria: aceitam scripts inline, para o ataque funcionar, mas bloqueiam qualquer acesso à rede e se isolam com `sandbox` mesmo se abertas direto. O `vite.config.ts` lê o mesmo arquivo para que os bloqueios apareçam antes da publicação.
 - **Textos separados:** um futuro `en.ts` deve seguir o tipo `Textos`.
-- **Testes sem navegador simulado:** a tela é convertida em HTML com `react-dom/server`, sem biblioteca extra.
+- **Testes das telas sem navegador simulado:** a tela é convertida em HTML com `react-dom/server`.
+- **jsdom nos testes de XSS:** para saber se um recado roda código, o teste precisa de um DOM de verdade. O jsdom cria esse DOM no Node e executa os atributos de evento, como um navegador.
 
 ## Limitações
 
 - Tudo roda no navegador para ser seguro e didático. Em um sistema real, as proteções ficam no servidor.
 - Os testes cobrem as regras do ataque e o conteúdo inicial das telas. Cliques e visual foram conferidos no navegador.
 - Uma consulta infinita digitada de propósito pode travar a aba. Basta recarregar a página.
+- Alguns navegadores embutidos em outros aplicativos bloqueiam iframes com `sandbox`. Nesse caso, o mural não carrega e a tela avisa. No Chrome, no Edge e no Firefox funciona.
 - O progresso não fica salvo ao sair do portão.
 
 ## Uso responsável
