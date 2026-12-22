@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Sprite } from '../../arte/Sprite';
+import { useRef, useState } from 'react';
 import { BlocoCodigo } from '../../componentes/BlocoCodigo';
+import { TopoDoPortao } from '../../componentes/TopoDoPortao';
 import codigoSeguro from '../../seguro/mural.js?raw';
 import { pt } from '../../textos/pt';
 import codigoVulneravel from '../../vulneravel/mural.js?raw';
@@ -12,33 +12,11 @@ import { ProvaXss } from './ProvaXss';
 export function PortaoXss() {
   const textos = pt.portaoXss;
   const [ataque, setAtaque] = useState<Recado | null>(null);
-  const titulo = useRef<HTMLHeadingElement>(null);
   const explicacao = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    titulo.current?.focus({ preventScroll: true });
-  }, []);
 
   return (
     <>
-      <header className="muralha portao-topo">
-        <div className="largura">
-          <a className="botao botao-discreto" href="#portoes">
-            {pt.voltarAosPortoes}
-          </a>
-          <div className="portao-titulo">
-            <Sprite nome={ataque ? 'portaoAberto' : 'portao'} />
-            <div className="placa">
-              <p className="portao-numero">{pt.numeroPortao(2)}</p>
-              <h1 ref={titulo} tabIndex={-1}>
-                {pt.portoes.xss.titulo}
-              </h1>
-              <p>{pt.portoes.xss.missao}</p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <TopoDoPortao id="xss" invadido={ataque !== null} />
 
       <main className="largura etapas-portao">
         <section>

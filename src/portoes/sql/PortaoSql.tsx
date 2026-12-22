@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { SqlJsStatic } from 'sql.js';
-import { Sprite } from '../../arte/Sprite';
 import { BlocoCodigo } from '../../componentes/BlocoCodigo';
+import { TopoDoPortao } from '../../componentes/TopoDoPortao';
 import codigoSeguro from '../../seguro/login-sql.ts?raw';
 import { pt } from '../../textos/pt';
 import codigoVulneravel from '../../vulneravel/login-sql.ts?raw';
@@ -16,12 +16,9 @@ export function PortaoSql() {
   const textos = pt.portaoSql;
   const [sql, setSql] = useState<SqlJsStatic | 'falhou' | null>(null);
   const [ataque, setAtaque] = useState<Credenciais | null>(null);
-  const titulo = useRef<HTMLHeadingElement>(null);
   const explicacao = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    titulo.current?.focus({ preventScroll: true });
     // A função evita que o React trate o módulo do SQLite como um atualizador de estado.
     carregarSql().then(
       (modulo) => setSql(() => modulo),
@@ -31,23 +28,7 @@ export function PortaoSql() {
 
   return (
     <>
-      <header className="muralha portao-topo">
-        <div className="largura">
-          <a className="botao botao-discreto" href="#portoes">
-            {pt.voltarAosPortoes}
-          </a>
-          <div className="portao-titulo">
-            <Sprite nome={ataque ? 'portaoAberto' : 'portao'} />
-            <div className="placa">
-              <p className="portao-numero">{pt.numeroPortao(1)}</p>
-              <h1 ref={titulo} tabIndex={-1}>
-                {pt.portoes.sql.titulo}
-              </h1>
-              <p>{pt.portoes.sql.missao}</p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <TopoDoPortao id="sql" invadido={ataque !== null} />
 
       <main className="largura etapas-portao">
         <section>
