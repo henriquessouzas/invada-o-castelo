@@ -10,7 +10,7 @@ Site educativo de cibersegurança com tema de castelo RPG. O visitante ataca um 
 | --- | --- |
 | 1. Injeção de SQL | Pronto |
 | 2. XSS | Pronto |
-| 3. Controle de acesso | Em construção |
+| 3. Controle de acesso | Pronto |
 | 4. Senhas mal guardadas | Em construção |
 
 Cada portão segue cinco etapas: missão, ataque, explicação, correção e prova. Na prova, o visitante repete o próprio ataque na versão corrigida e ele falha.
@@ -54,6 +54,7 @@ npm run dev
 | `src/gerador/` | Sorteio com semente, códigos e moldes das missões |
 | `src/portoes/sql/missoes/` | Banco e tela das missões geradas |
 | `src/portoes/xss/` | Mural isolado, conversa com o iframe e tela do portão de XSS |
+| `src/portoes/acesso/` | API simulada e tela do portão de controle de acesso |
 | `src/rota.ts` | Escolhe a tela pelo endereço |
 | `src/textos/` | Todos os textos da tela |
 | `src/componentes/` | Componentes React |
@@ -72,6 +73,8 @@ npm run dev
 - **Endereço sem ataques:** a URL só escolhe a tela. Códigos de missão e ataques nunca são lidos dela.
 - **Mural isolado:** no portão de XSS, o mural roda num iframe com `sandbox="allow-scripts"` e sem `allow-same-origin`. Um script ali dentro não lê nada do site, não usa a rede e só fala com a página por `postMessage`. A página confere `event.source` antes de aceitar uma mensagem, porque todo iframe sem origem própria aparece como `"null"`.
 - **XSS reconhecido pela execução:** o mural troca o `alert` por um aviso para a página. Só código que realmente rodou consegue chamá-lo, então `onerror`, `ontoggle` e outros caminhos funcionam.
+- **API simulada:** no portão de controle de acesso, o "servidor" é uma função que recebe a sessão e o número do baú e devolve um status e um corpo, como uma API HTTP. A tela avisa que nenhum pedido sai do navegador.
+- **Baú alheio reconhecido pela resposta:** há invasão quando a API entrega um baú cujo dono não é o visitante, seja qual for o número pedido. A versão segura responde 404 tanto para um baú alheio quanto para um que não existe, para não revelar quais existem.
 - **Páginas do mural geradas no build:** um plugin em `vite.config.ts` junta `src/portoes/xss/mural.html` com uma versão de `mural.js` e gera `/mural/vulneravel.html` e `/mural/seguro.html`. O script fica dentro da página porque um iframe sem origem própria não consegue baixar módulos do site.
 - **Pixel art em texto:** cada letra em `src/arte/sprites.ts` é um pixel. O componente `Sprite` transforma as linhas em SVG, então a arte é original, leve e fácil de alterar.
 - **Fontes no próprio site:** nenhum pedido vai para servidores de terceiros.
