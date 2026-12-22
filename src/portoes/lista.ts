@@ -3,7 +3,7 @@
 export const portoes = [
   { id: 'sql', emblema: 'livro', estado: 'aberto' },
   { id: 'xss', emblema: 'recado', estado: 'aberto' },
-  { id: 'acesso', emblema: 'bau', estado: 'em-construcao' },
+  { id: 'acesso', emblema: 'bau', estado: 'aberto' },
   { id: 'senhas', emblema: 'chave', estado: 'em-construcao' },
 ] as const;
 
